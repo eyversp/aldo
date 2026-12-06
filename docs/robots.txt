@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eyversp.github.io/aldo/sitemap.xml

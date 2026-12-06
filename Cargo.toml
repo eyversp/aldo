@@ -1,0 +1,37 @@
+[package]
+name = "aldo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+comun.workspace = true
+serde.workspace = true
+rfd.workspace = true
+image.workspace = true
+lopdf = { version = "0.48", default-features = false }
+
+[workspace]
+resolver = "3"
+members = ["comun"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+comun = { path = "comun" }
+eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts", "accesskit"] }
+egui = { version = "0.37", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.15"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp", "ico", "tiff"] }
+
+[profile.release]
+opt-level = 3
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2
